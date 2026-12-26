@@ -1,0 +1,25 @@
+# Builds the Windows and Linux programs. Runs on every push to main, or by hand from the Actions tab.
+# The zips are attached to the run as artifacts.
+name: build-desktop
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+jobs:
+  build:
+    strategy:
+      matrix:
+        include:
+          - { os: ubuntu-latest, script: 'dist:linux', folder: Porthole95-linux-x64 }
+          - { os: windows-latest, script: 'dist:win', folder: Porthole95-win32-x64 }
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm ci
+      - run: npm run ${{ matrix.script }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.folder }}
+          path: dist/${{ matrix.folder }}

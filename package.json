@@ -1,0 +1,18 @@
+{
+  "name": "porthole95",
+  "productName": "Porthole 95",
+  "version": "0.1.0",
+  "description": "A pretend 1995 home computer, full of programs to poke at",
+  "main": "desktop/main.cjs",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "dist:linux": "electron-packager . Porthole95 --platform=linux --arch=x64 --out=dist --overwrite --prune=true --ignore=^/dist --ignore=^/\\.github",
+    "dist:win": "electron-packager . Porthole95 --platform=win32 --arch=x64 --out=dist --overwrite --prune=true --ignore=^/dist --ignore=^/\\.github",
+    "dist": "npm run dist:linux && npm run dist:win"
+  },
+  "devDependencies": {
+    "@electron/packager": "^18.3.6",
+    "electron": "^39.0.0"
+  }
+}
