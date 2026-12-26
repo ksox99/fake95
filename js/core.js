@@ -18,14 +18,14 @@ const lerp=(a,b,t)=>a+(b-a)*t;
 const TAU=Math.PI*2;
 const shuffle=a=>{for(let i=a.length;i>1;){const j=Math.floor(Math.random()*i--);[a[i],a[j]]=[a[j],a[i]]}return a};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-const hsl=(h,s=100,l=50)=>`hsl(${h} ${s}% ${l}%)`;
+const hsl=(h,s=100,l=50)=>`hsl(${(((h%360)+360)%360).toFixed(1)}, ${clamp(s,0,100).toFixed(1)}%, ${clamp(l,0,100).toFixed(1)}%)`;
 const midi=n=>440*2**((n-69)/12);
 function seeded(s){return()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 function canv(w,h){const c=document.createElement('canvas');c.width=w;c.height=h;return c}
 const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 // ---------- everything the computer remembers ----------
-const Save={d:{marbles:[],flags:{},files:[],set:{wall:'eye',fit:'stretch',theme:'Standard',saver:'Pipes',wait:3,vol:.6,crt:false,scale:0,card:'wave',installed:[]}},
+const Save={d:{marbles:[],flags:{},files:[],set:{wall:'none',fit:'stretch',theme:'Standard',saver:'Pipes',wait:3,vol:.6,crt:false,scale:0,card:'wave',installed:[]}},
   load(){try{const j=JSON.parse(localStorage.getItem('porthole95'));if(j)this.d={...this.d,...j,set:{...this.d.set,...j.set}}}catch(e){}},
   put(){try{localStorage.setItem('porthole95',JSON.stringify(this.d));return true}catch(e){return false}},
   wipe(){try{localStorage.removeItem('porthole95')}catch(e){}}};

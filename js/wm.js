@@ -94,9 +94,8 @@ function desktop(){
   const box=$('#icons');box.replaceChildren();const ch=70,cw=80,rows=Math.max(1,Math.floor((OS.H-6)/ch));
   const list=[...DESKTOP,...Set95.installed.filter(i=>APPS[i])];if(Save.d.flags.attic)list.push('attic');
   list.forEach((id,i)=>{const a=APPS[id];if(!a)return;const d=fileIcon(a.name,id==='bin'&&FS.binned().length?'bin':a.icon,()=>OS.run(id),null,true);d.style.left=4+Math.floor(i/rows)*cw+'px';d.style.top=6+(i%rows)*ch+'px';box.append(d)});
-  const w=Set95.wall,dk=$('#desk');let src=null;
-  if(w.startsWith('file:')){src=FS.user(w.slice(5))?.data}else if(w!=='none')src=`wall/${w}.png`;
-  dk.style.backgroundImage=src?`url("${src}")`:'';dk.classList.toggle('wall',!!src);dk.classList.toggle('tile',Set95.fit==='tile')}
+  const wl=wallOf(Set95.wall),dk=$('#desk');
+  dk.style.backgroundImage=wl?`url("${wl.src}")`:'';dk.classList.toggle('wall',!!wl);dk.classList.toggle('tile',!!wl?.tile)}
 function theme(){const t=THEMES[Set95.theme]||{},r=document.documentElement.style;for(const k of['face','hi','lt','lo','dk','ink','title','title2','tink','off','offink','desk','sel','selink','paper'])t[k]?r.setProperty('--'+k,t[k]):r.removeProperty('--'+k);$('#os').classList.toggle('crt',Set95.crt)}
 const THEMES={Standard:{},
   'Mustard Stand':{face:'#ffd83a',hi:'#fff3a0',lt:'#ffe880',lo:'#b08000',title:'#d01010',title2:'#ff7a00',tink:'#ff0',off:'#7a4a00',offink:'#ffd83a',desk:'#d01010',sel:'#d01010'},
