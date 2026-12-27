@@ -37,8 +37,8 @@ npm run dist
 
 This writes `dist/Porthole95-win32-x64` (run `Porthole95.exe`) and
 `dist/Porthole95-linux-x64` (run `./Porthole95`). Zip a folder to hand it to
-somebody. The `build-desktop` workflow does the same on GitHub: run it from the
-Actions tab and download the results from the run.
+somebody. The `build-desktop` workflow does the same on GitHub at every push: open the
+Actions tab, pick the latest run and download from the bottom of its page.
 
 ## Good to know
 

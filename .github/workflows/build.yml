@@ -1,11 +1,14 @@
-# Builds the Windows and Linux programs. Runs on pull requests, on every push to main, or by hand from the Actions tab.
-# The zips are attached to the run as artifacts.
+# Builds the Windows and Linux programs on every push, or by hand from the Actions tab.
+# The downloads are attached to the run as artifacts.
 name: build-desktop
 on:
   workflow_dispatch:
   push:
-    branches: [main]
+    branches: [main, 'claude/**']
   pull_request:
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   build:
     strategy:
@@ -20,7 +23,26 @@ jobs:
         with: { node-version: 22 }
       - run: npm ci
       - run: npm run ${{ matrix.script }}
+      # does the Windows program start, and is it still running a little later?
+      - if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $p = Start-Process dist/Porthole95-win32-x64/Porthole95.exe -ArgumentList '--windowed' -PassThru
+          Start-Sleep 12
+          if ($p.HasExited) { throw "Porthole95.exe stopped with code $($p.ExitCode)" }
+          "Running: $((Get-Process Porthole95).Count) processes, window '$((Get-Process Porthole95 | Where-Object MainWindowTitle).MainWindowTitle)'"
+          Get-Process Porthole95 | Stop-Process -Force
+          $env:PATH = "$env:SystemRoot\System32"
+          cmd /c play-windows.bat --windowed
+          Start-Sleep 12
+          if (-not (Get-Process Porthole95 -ErrorAction SilentlyContinue)) { throw 'play-windows.bat did not start the program' }
+          'play-windows.bat works'
+          Get-Process Porthole95 | Stop-Process -Force
+      # a tar keeps the program runnable; the artifact zip alone would not
+      - if: runner.os == 'Linux'
+        run: tar -C dist -czf Porthole95-linux-x64.tar.gz Porthole95-linux-x64
       - uses: actions/upload-artifact@v4
         with:
           name: ${{ matrix.folder }}
-          path: dist/${{ matrix.folder }}
+          path: ${{ runner.os == 'Linux' && 'Porthole95-linux-x64.tar.gz' || format('dist/{0}', matrix.folder) }}
+          if-no-files-found: error
