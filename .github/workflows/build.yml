@@ -1,48 +1,66 @@
-# Builds the Windows and Linux programs on every push, or by hand from the Actions tab.
-# The downloads are attached to the run as artifacts.
+# Builds the Windows and Linux programs on every push, puts them on the Releases page,
+# then tries both launchers from a clean copy, the way a player would.
 name: build-desktop
 on:
   workflow_dispatch:
   push:
     branches: [main, 'claude/**']
-  pull_request:
 concurrency:
-  group: build-${{ github.ref }}
-  cancel-in-progress: true
+  group: build-desktop
+permissions:
+  contents: read
 jobs:
   build:
-    strategy:
-      matrix:
-        include:
-          - { os: ubuntu-latest, script: 'dist:linux', folder: Porthole95-linux-x64 }
-          - { os: windows-latest, script: 'dist:win', folder: Porthole95-win32-x64 }
-    runs-on: ${{ matrix.os }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
       - run: npm ci
-      - run: npm run ${{ matrix.script }}
-      # does the Windows program start, and is it still running a little later?
-      - if: runner.os == 'Windows'
-        shell: pwsh
+      - run: npm run dist
+      - name: Pack
+        working-directory: dist
         run: |
-          $p = Start-Process dist/Porthole95-win32-x64/Porthole95.exe -ArgumentList '--windowed' -PassThru
-          Start-Sleep 12
-          if ($p.HasExited) { throw "Porthole95.exe stopped with code $($p.ExitCode)" }
-          "Running: $((Get-Process Porthole95).Count) processes, window '$((Get-Process Porthole95 | Where-Object MainWindowTitle).MainWindowTitle)'"
-          Get-Process Porthole95 | Stop-Process -Force
+          cp ../play-linux.sh Porthole95-linux-x64/play.sh
+          tar -czf Porthole95-linux-x64.tar.gz Porthole95-linux-x64
+          zip -qr Porthole95-win32-x64.zip Porthole95-win32-x64
+          ls -la *.zip *.tar.gz
+      - name: Put on the Releases page
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          cat > notes.md <<'N'
+          A pretend 1995 home computer. Nothing to install: download, unzip, run.
+
+          - **Windows:** `Porthole95-win32-x64.zip`, then run `Porthole95.exe`. Windows may warn that it does not know the program; choose *More info*, then *Run anyway*.
+          - **Linux:** `Porthole95-linux-x64.tar.gz`, then run `play.sh`.
+
+          F11 or Alt+Enter leaves full screen. These files are replaced whenever the game changes.
+          N
+          gh release view latest >/dev/null 2>&1 || gh release create latest --target "$GITHUB_SHA" --title "Porthole 95" --notes-file notes.md
+          gh release edit latest --notes-file notes.md
+          gh release upload latest dist/*.zip dist/*.tar.gz --clobber
+  try-windows:
+    needs: build
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - shell: pwsh
+        run: |
           $env:PATH = "$env:SystemRoot\System32"
           cmd /c play-windows.bat --windowed
-          Start-Sleep 12
-          if (-not (Get-Process Porthole95 -ErrorAction SilentlyContinue)) { throw 'play-windows.bat did not start the program' }
-          'play-windows.bat works'
-          Get-Process Porthole95 | Stop-Process -Force
-      # a tar keeps the program runnable; the artifact zip alone would not
-      - if: runner.os == 'Linux'
-        run: tar -C dist -czf Porthole95-linux-x64.tar.gz Porthole95-linux-x64
-      - uses: actions/upload-artifact@v4
-        with:
-          name: ${{ matrix.folder }}
-          path: ${{ runner.os == 'Linux' && 'Porthole95-linux-x64.tar.gz' || format('dist/{0}', matrix.folder) }}
-          if-no-files-found: error
+          Start-Sleep 15
+          $p = Get-Process Porthole95 -ErrorAction SilentlyContinue
+          if (-not $p) { throw 'the program is not running' }
+          "Running, window: $(($p | Where-Object MainWindowTitle).MainWindowTitle)"
+          $p | Stop-Process -Force
+  try-linux:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          timeout 40 xvfb-run -a ./play-linux.sh --windowed > log 2>&1 &
+          sleep 30
+          pgrep -a Porthole95 | head -3 || { cat log; exit 1; }

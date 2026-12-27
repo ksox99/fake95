@@ -1,17 +1,26 @@
 #!/bin/sh
-# Starts Porthole 95. Uses the built program if there is one, then Electron, then your browser.
+# Starts Porthole 95. The first time, it downloads the program (about 120 MB). Nothing else is needed.
 cd "$(dirname "$(readlink -f "$0")")" || exit 1
 
-built=dist/Porthole95-linux-x64/Porthole95
-electron=node_modules/electron/dist/electron
+name=Porthole95-linux-x64
+url=https://github.com/ksox99/fake95/releases/download/latest/$name.tar.gz
 
-if [ -x "$built" ]; then "$built" "$@" && exit 0; fi
+run() {
+  # some systems do not let ordinary programs build Chromium's sandbox; the game only opens its own files
+  if [ "$(id -u)" = 0 ] || ! unshare -Ur true 2>/dev/null; then set -- "$@" --no-sandbox; fi
+  "$@" && exit 0
+}
 
-if [ ! -x "$electron" ] && command -v npm >/dev/null 2>&1; then
-  echo "First run: fetching the parts for the full-screen window. This happens once."
-  npm install --no-fund --no-audit
+[ -x ./Porthole95 ] && run ./Porthole95 "$@"
+
+if [ ! -x "dist/$name/Porthole95" ] && [ "$(uname -m)" = x86_64 ]; then
+  echo "First run: downloading Porthole 95. This happens once."
+  mkdir -p dist/new
+  if command -v curl >/dev/null 2>&1; then curl -fL --progress-bar -o dist/new/p.tar.gz "$url"; else wget -O dist/new/p.tar.gz "$url"; fi &&
+    tar -xzf dist/new/p.tar.gz -C dist/new && rm -rf "dist/$name" && mv "dist/new/$name" dist/
+  rm -rf dist/new
 fi
-if [ -x "$electron" ]; then "$electron" . "$@" && exit 0; fi
+[ -x "dist/$name/Porthole95" ] && run "dist/$name/Porthole95" "$@"
 
 echo "Opening in your browser instead. Press F11 there for full screen."
 xdg-open index.html

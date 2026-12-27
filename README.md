@@ -9,36 +9,30 @@ office suite of doubtful use, a number shop, a dial-up web, a DOS prompt with
 BASIC, a MIDI jukebox, empty 3D rooms, and a disc of 1001 programs that invents
 itself again each time you boot. Twelve marbles are hidden somewhere.
 
-## Run it
+## Play it
 
-Double-click a launcher:
+**Download it** from the [Releases page](https://github.com/ksox99/fake95/releases/tag/latest).
+There is nothing to install.
 
-- **Windows:** `play-windows.bat`
-- **Linux:** `play-linux.sh` (choose *Run* if asked)
+- **Windows:** unzip `Porthole95-win32-x64.zip` and run `Porthole95.exe`. If
+  Windows says it does not know the program, choose *More info*, then *Run anyway*.
+- **Linux:** unpack `Porthole95-linux-x64.tar.gz` and run `play.sh`.
 
-With [Node](https://nodejs.org) installed it gets its own full-screen window; the
-first start downloads what that needs. Without Node it opens in your browser.
-Opening `index.html` yourself works too. The game itself never goes online.
+**Or, from a copy of this repository,** double-click `play-windows.bat` or
+`play-linux.sh`. The first time, it downloads the program for you; after that it
+starts straight away.
 
-Or from a terminal:
-
-```bash
-npm install
-npm start
-```
-
+Opening `index.html` in a browser works too. The game itself never goes online.
 F11 or Alt+Enter leaves full screen.
 
-## Make the Windows and Linux programs
+## Build it yourself
 
-```bash
-npm run dist
-```
+Only needed if you change something. With [Node](https://nodejs.org) installed,
+`npm install` then `npm start` runs it, and `npm run dist` writes the Windows and
+Linux programs to `dist/`. The `build-desktop` workflow does the same on every
+push and updates the Releases page.
 
-This writes `dist/Porthole95-win32-x64` (run `Porthole95.exe`) and
-`dist/Porthole95-linux-x64` (run `./Porthole95`). Zip a folder to hand it to
-somebody. The `build-desktop` workflow does the same on GitHub at every push: open the
-Actions tab, pick the latest run and download from the bottom of its page.
+The launchers keep the program they downloaded. Delete `dist/` to fetch a newer one.
 
 ## Good to know
 
