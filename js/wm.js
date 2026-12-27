@@ -1,13 +1,19 @@
 // ---------- windows, menus, taskbar, desktop ----------
 const APPS={};                       // id -> {name,icon,run(arg),cat}
 function app(id,name,ic,cat,run,o={}){APPS[id]={id,name,icon:ic,cat,run,...o}}
+const COLORS={16:['16 Colors','pal16'],256:['256 Colors','pal256'],4096:['High Color (12 bit)','pal4k']};
+const FPSOF={dagger:25,gloom:35,openhouse:26,wander:27,melt:28,beetle:28,display:30};
+const rate=(id,d3)=>{if(FPSOF[id])return FPSOF[id];const h=[...String(id||'x')].reduce((a,c)=>(a*31+c.charCodeAt(0))>>>0,7);return d3?24+h%9:36+h%10};
 const OS={wins:[],z:10,S:1,active:null,
   run(id,arg){const a=APPS[id];if(!a)return;Snd.init();
     if(a.single){const w=this.wins.find(w=>w.app===id);if(w){w.focus();w.onarg?.(arg);return w}}
     this.cur=id;let w;try{w=a.run(arg)}catch(e){console.error(e);this.msg(a.name,`${a.name} has performed a thing it is not allowed to perform and will be sent to its room.\n\n${e.message}`,'stop')}
     this.cur=null;Buddy?.notice(id);return w},
-  size(){const w=innerWidth,h=innerHeight,k=Math.min(w/960,h/640);this.S=Set95.scale||(k>=1.95?2:k>=1.4?1.5:1);if(w/this.S<360)this.S=1;
-    const o=$('#os');o.style.width=w/this.S+'px';o.style.height=h/this.S+'px';o.style.transform=this.S===1?'':`scale(${this.S})`;this.W=w/this.S;this.H=h/this.S-28},
+  // Set95.res is '' (fill the window) or '800x600' and so on: a fixed desktop, scaled to fit with black round it like a real tube
+  X0:0,Y0:0,
+  size(){const w=innerWidth,h=innerHeight,k=Math.min(w/960,h/640),o=$('#os'),m=/^(\d+)x(\d+)$/.exec(Set95.res||'');let a,b;
+    if(m){a=+m[1];b=+m[2];this.S=Math.min(w/a,h/b);this.X0=Math.round((w-a*this.S)/2);this.Y0=Math.round((h-b*this.S)/2)}else{this.S=Set95.scale||(k>=1.95?2:k>=1.4?1.5:1);if(w/this.S<360)this.S=1;a=w/this.S;b=h/this.S;this.X0=this.Y0=0}
+    o.style.width=a+'px';o.style.height=b+'px';o.style.left=this.X0+'px';o.style.top=this.Y0+'px';o.style.transform=this.S===1?'':`scale(${this.S})`;o.style.filter=COLORS[Set95.depth]?`url(#${COLORS[Set95.depth][1]})`:'';this.W=a;this.H=b-28},
   open({title='',icon:ic='logo',w=400,h=300,x,y,resizable=true,menu,modal}={}){
     const W=this.W,H=this.H,n=this.wins.length,chrome=26+(menu?20:0);
     const ww=Math.min(w+6,W),hh=Math.min(h+chrome,H);
@@ -20,7 +26,8 @@ const OS={wins:[],z:10,S:1,active:null,
       min(){this.el.classList.add('min');this.blur();OS.top();OS.tasks()},
       close(){if(this.dead)return;if(this.beforeclose&&this.beforeclose()===false)return;this.dead=true;for(const f of this._close)try{f()}catch(e){console.error(e)}this.el.remove();OS.wins=OS.wins.filter(q=>q!==this);if(OS.active===this)OS.active=null;OS.top();OS.tasks()},
       // steady animation loop that stops with the window and rests while minimised
-      loop(f){let last=performance.now(),t=0;const go=now=>{if(win.dead)return;requestAnimationFrame(go);const dt=Math.min(.05,Math.max(0,(now-last)/1000));last=now;if(win.el.classList.contains('min')||Saver.on)return;t+=dt;f(dt,t)};requestAnimationFrame(go)},
+      // nothing in 1995 ran at 60: small programs get 36-45 frames a second, anything 3D 24-32. Set w.fps to choose, or press Turbo in Display
+      loop(f){let last=performance.now(),t=0,due=0;const go=now=>{if(win.dead)return;requestAnimationFrame(go);if(now<due-2)return;const fps=Set95.turbo?999:win.fps||rate(win.app,win.is3d);due=Math.max(due+1000/fps,now-1000/fps);const dt=Math.min(.066,Math.max(0,(now-last)/1000));last=now;if(win.el.classList.contains('min')||Saver.on)return;t+=dt;const n=GL.n;f(dt,t);if(GL.n!==n)win.is3d=true};requestAnimationFrame(go)},
       timer(f,ms){const i=setInterval(()=>win.dead||f(),ms);this.onclose(()=>clearInterval(i));return i},
       later(f,ms){const i=setTimeout(()=>win.dead||f(),ms);this.onclose(()=>clearTimeout(i));return i},
       menu(def){if(!mb)return;mb.replaceChildren(...def.map(([name,items])=>{const d=el('div',{},name);d.onpointerdown=e=>{e.stopPropagation();win.focus();if(d.classList.contains('on'))return OS.closeMenus();OS.closeMenus();d.classList.add('on');const r=OS.rect(d);OS.menu(typeof items==='function'?items():items,r.x,r.y+r.h).onshut=()=>d.classList.remove('on')};return d}))},
@@ -47,7 +54,7 @@ const OS={wins:[],z:10,S:1,active:null,
     return win},
   top(){const l=this.wins.filter(w=>!w.el.classList.contains('min')).sort((a,b)=>b.el.style.zIndex-a.el.style.zIndex)[0];l?.focus()},
   tasks(){$('#tasks')?.replaceChildren(...this.wins.map(w=>el('button',{class:'task'+(w===this.active?' on':''),title:w.title,onclick:()=>w===this.active?w.min():w.focus()},icon(w.icon,16),el('span',{},w.title))))},
-  rect(n){const r=n.getBoundingClientRect(),S=this.S;return{x:r.left/S,y:r.top/S,w:r.width/S,h:r.height/S}},
+  rect(n){const r=n.getBoundingClientRect(),S=this.S;return{x:(r.left-this.X0)/S,y:(r.top-this.Y0)/S,w:r.width/S,h:r.height/S}},
   // items: [label,fn|submenu,{icon,chk,dim}] or '-'
   menus:[],
   menu(items,x,y,{big,depth=0,cls='',up}={}){
@@ -86,7 +93,7 @@ function fileIcon(name,ic,open,ctx,movable){
   const sel=()=>{for(const s of d.parentNode.querySelectorAll('.sel'))s.classList.remove('sel');d.classList.add('sel')};
   d.addEventListener('pointerdown',e=>{e.stopPropagation();OS.closeMenus();sel();moved=false});
   d.addEventListener('click',e=>{if(moved)return;const n=performance.now();if(e.pointerType==='touch'||n-last<450){last=0;Snd.click();open()}else last=n});
-  d.oncontextmenu=e=>{e.preventDefault();e.stopPropagation();sel();OS.menu([['Open',open],...(ctx||[])],e.clientX/OS.S,e.clientY/OS.S)};
+  d.oncontextmenu=e=>{e.preventDefault();e.stopPropagation();sel();OS.menu([['Open',open],...(ctx||[])],(e.clientX-OS.X0)/OS.S,(e.clientY-OS.Y0)/OS.S)};
   if(movable)drag(d,(e,o)=>{if(Math.hypot(o.dx,o.dy)>5)moved=true;if(moved){d.style.left=clamp(o.x+o.dx,0,OS.W-60)+'px';d.style.top=clamp(o.y+o.dy,0,OS.H-50)+'px'}},()=>({x:d.offsetLeft,y:d.offsetTop}));
   return d}
 const DESKTOP=['files','bin','net','mail','marbles','shovel','gloom','smudge','daub','forge','midi','melt','wander','openhouse','shop','knead','beetle','soup','device','jar','lamp','omni','dos','basic'];
@@ -126,7 +133,7 @@ function taskbar(){
   const spk=icon('snd',16);spk.style.cursor='pointer';spk.onpointerdown=e=>{e.stopPropagation();OS.closeMenus();const r=el('input',{type:'range',min:0,max:1,step:.05,value:Set95.vol,id:'vol',oninput:()=>Snd.volume(+r.value),onchange:()=>Snd.ding()});const m=OS.menu([],OS.W-150,OS.H,{up:true});m.append(el('div',{style:'display:block;width:130px'},'Volume',r));m.style.top=OS.H-m.offsetHeight+'px'};
   $('#bar').replaceChildren(el('button',{id:'begin',style:'font-weight:700',onpointerdown:e=>{e.stopPropagation();Snd.init();if(OS.menus.length)OS.closeMenus();else beginMenu()},onkeydown:e=>{if(e.key==='Enter'){OS.closeMenus();beginMenu()}}},icon('logo',16),'Begin'),el('div',{id:'tasks'}),el('div',{id:'tray',class:'thin'},spk,clk));
   $('#icons').onpointerdown=()=>{for(const s of $('#icons').querySelectorAll('.sel'))s.classList.remove('sel');OS.active?.blur();OS.tasks()};
-  $('#icons').oncontextmenu=e=>{e.preventDefault();OS.menu([['Line up Icons',desktop],['Shake Icons',()=>{Snd.boing();for(const d of $('#icons').children){d.style.left=rnd(OS.W-80)+'px';d.style.top=rnd(OS.H-70)+'px'}}],'-',['Close every window',()=>[...OS.wins].forEach(w=>w.close())],'-',['Properties',()=>OS.run('display')]],e.clientX/OS.S,e.clientY/OS.S)}}
+  $('#icons').oncontextmenu=e=>{e.preventDefault();OS.menu([['Line up Icons',desktop],['Shake Icons',()=>{Snd.boing();for(const d of $('#icons').children){d.style.left=rnd(OS.W-80)+'px';d.style.top=rnd(OS.H-70)+'px'}}],'-',['Close every window',()=>[...OS.wins].forEach(w=>w.close())],'-',['Properties',()=>OS.run('display')]],(e.clientX-OS.X0)/OS.S,(e.clientY-OS.Y0)/OS.S)}}
 addEventListener('resize',()=>{OS.size();desktop();for(const w of OS.wins){w.el.style.left=Math.min(w.el.offsetLeft,OS.W-60)+'px';w.el.style.top=Math.min(w.el.offsetTop,Math.max(0,OS.H-30))+'px'}});
 
 // ---------- marbles ----------
