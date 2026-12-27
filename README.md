@@ -3,7 +3,8 @@
 A pretend 1995 home computer. Switch it on, wait for the hum, and poke at things.
 
 There are about seventy programs: a corridor shooter, a very large role-playing
-game, a paint program with dynamite in it, a landscape renderer, visualizers, an
+game, a children's paint program with dynamite in it and a
+plain one without, a landscape renderer, visualizers, an
 office suite of doubtful use, a number shop, a dial-up web, a DOS prompt with
 BASIC, a MIDI jukebox, empty 3D rooms, and a disc of 1001 programs that invents
 itself again each time you boot. Twelve marbles are hidden somewhere.
@@ -49,6 +50,7 @@ Actions tab and download the results from the run.
 | `js/midi.js` | MIDI player, instruments, which program plays what |
 | `js/midis.js` | the tunes, packed so the page works straight from disk |
 | `midi/` | the same tunes as ordinary `.MID` files, and their credits |
+| `js/smudge.js`, `js/deluxe.js`, `js/daub.js` | the two paint programs |
 | `js/walls.js`, `js/savers.js` | wallpapers and screen savers |
 | `desktop/` | the window for Windows and Linux |
 

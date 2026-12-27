@@ -13,7 +13,7 @@ const FS={
       D('GAMES',['gloom','dagger','cavity','yak','justwin','derby','snek','turnips'].map(A)),
       D('ARCADE',['plumb','eggwall','golf','crumbs','lander','tilt','commute','boxes','pairs','patience'].map(A)),
       D('OFFICE',['sums','banner','cards','planner','purse','clipart','typist','recipes','slides','lister','memo','orgchart','fax','sched','training'].map(A)),
-      D('CREATIVE',['smudge','forge','knead','melt','beetle'].map(A)),
+      D('CREATIVE',['smudge','daub','forge','knead','melt','beetle'].map(A)),
       D('LEARNING',['shop','omni','lamp'].map(A)),
       D('DO NOT',[D('REALLY',[D('OK FINE',[{name:'DOWNHERE.MID',type:'mid',tune:'ASE'},T('WELL.TXT','Well, you got here. There is nothing down here but a file about how there is nothing down here.\n\nWhile you\'re in, though: in DOS, try CELLAR.\nBring something for the dark.\n\n     - the night technician'),M('A NICE ROCK','It is a nice rock. You put it back.','info')])])]),
       T('AUTOEXEC.BAT','@ECHO OFF\nPROMPT $P$G\nSET BLASTER=A220 I5 D1 T4\nSET MOOD=FAIR\nLH MOUSE.COM\nLH CHEESE.COM\nREM Danny if you delete HIMEM.SYS one more time I swear\nPORTHOLE'),
@@ -59,9 +59,9 @@ app('notepad','Jotter','txt','Accessories',f=>{const w=OS.open({title:(f?.name||
   t.onkeydown=e=>{if(e.key!=='Tab')Snd.noise({d:.012,f:rnd(1800,3200),v:.05});if((e.ctrlKey||e.metaKey)&&e.key==='s'){e.preventDefault();save()}};
   w.beforeclose=()=>{if(t.value!==saved&&!w.sure){OS.msg('Jotter','The words have changed. Save them?','warn',['Save','Lose them','Wait']).then(async r=>{if(r===0){await save();if(t.value!==saved)return}if(r===0||r===1){w.sure=true;w.close()}});return false}};return w});
 app('viewer','Picture Viewer','pic','',f=>{if(!f)return OS.run('files',FS.find(['My Files']));const w=OS.open({title:f.name,icon:'pic',w:480,h:360,menu:[]});const im=el('img',{src:f.data||f.src,alt:f.name,style:'width:100%;height:100%;object-fit:contain;background:#000'});w.body.append(im);
-  w.menu([['Picture',[['Use as wallpaper',()=>{Set95.wall=f.src?f.wall:'file:'+f.name;Save.put();desktop();Snd.ding()}],['Edit in Smudge',()=>OS.run('smudge',f)],['Knead it',()=>OS.run('knead',f)]]]]);return w});
+  w.menu([['Picture',[['Use as wallpaper',()=>{Set95.wall=f.src?f.wall:'file:'+f.name;Save.put();desktop();Snd.ding()}],['Edit in Daub',()=>OS.run('daub',f)],['Edit in Smudge',()=>OS.run('smudge',f)],['Knead it',()=>OS.run('knead',f)]]]]);return w});
 app('help','Porthole Help','help','Accessories',()=>{const w=OS.open({title:'Porthole Help',icon:'help',w:440,h:340});w.body.append(el('div',{class:'page',html:`<h1>What do you want to do?</h1>
-<h2>Make something</h2>Paint with noises in <a data-run=smudge>Smudge</a>. Build a whole planet in <a data-run=forge>Vista Forge</a>. Give a face a bad day in <a data-run=knead>Face Kneader</a>. Seat beetles in a band in <a data-run=beetle>Beetle Beat</a>. Write programs in <a data-run=basic>PellBASIC</a>.
+<h2>Make something</h2>Paint with noises in <a data-run=smudge>Smudge</a>, or without them in <a data-run=daub>Daub</a>. Build a whole planet in <a data-run=forge>Vista Forge</a>. Give a face a bad day in <a data-run=knead>Face Kneader</a>. Seat beetles in a band in <a data-run=beetle>Beetle Beat</a>. Write programs in <a data-run=basic>PellBASIC</a>.
 <h2>Play something</h2><a data-run=gloom>GLOOM</a> has shooting. <a data-run=cavity>Cavity</a> has teeth. <a data-run=yak>Yak Downhill</a> has both a yak and a hill.
 <h2>Stare at something</h2><a data-run=melt>MELT</a>, <a data-run=soup>Soup</a>, <a data-run=openhouse>Open House</a>, or any screen saver in the Begin menu.
 <h2>Go somewhere</h2>Dial up the <a data-run=net>Navigatrix</a> and browse. Some sites give you programs to keep.
