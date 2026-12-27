@@ -1,10 +1,11 @@
-# Builds the Windows and Linux programs. Runs on every push to main, or by hand from the Actions tab.
+# Builds the Windows and Linux programs. Runs on pull requests, on every push to main, or by hand from the Actions tab.
 # The zips are attached to the run as artifacts.
 name: build-desktop
 on:
   workflow_dispatch:
   push:
     branches: [main]
+  pull_request:
 jobs:
   build:
     strategy:
