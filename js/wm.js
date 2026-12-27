@@ -89,7 +89,7 @@ function fileIcon(name,ic,open,ctx,movable){
   d.oncontextmenu=e=>{e.preventDefault();e.stopPropagation();sel();OS.menu([['Open',open],...(ctx||[])],e.clientX/OS.S,e.clientY/OS.S)};
   if(movable)drag(d,(e,o)=>{if(Math.hypot(o.dx,o.dy)>5)moved=true;if(moved){d.style.left=clamp(o.x+o.dx,0,OS.W-60)+'px';d.style.top=clamp(o.y+o.dy,0,OS.H-50)+'px'}},()=>({x:d.offsetLeft,y:d.offsetTop}));
   return d}
-const DESKTOP=['files','bin','net','mail','marbles','shovel','gloom','smudge','forge','melt','wander','openhouse','shop','knead','beetle','soup','device','jar','lamp','omni','dos','basic'];
+const DESKTOP=['files','bin','net','mail','marbles','shovel','gloom','smudge','forge','midi','melt','wander','openhouse','shop','knead','beetle','soup','device','jar','lamp','omni','dos','basic'];
 function desktop(){
   const box=$('#icons');box.replaceChildren();const ch=70,cw=80,rows=Math.max(1,Math.floor((OS.H-6)/ch));
   const list=[...DESKTOP,...Set95.installed.filter(i=>APPS[i])];if(Save.d.flags.attic)list.push('attic');

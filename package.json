@@ -7,8 +7,8 @@
   "private": true,
   "scripts": {
     "start": "electron .",
-    "dist:linux": "electron-packager . Porthole95 --platform=linux --arch=x64 --out=dist --overwrite --prune=true --ignore=^/dist --ignore=^/\\.github",
-    "dist:win": "electron-packager . Porthole95 --platform=win32 --arch=x64 --out=dist --overwrite --prune=true --ignore=^/dist --ignore=^/\\.github",
+    "dist:linux": "electron-packager . Porthole95 --platform=linux --arch=x64 --out=dist --overwrite --prune=true --ignore=^/dist --ignore=^/node_modules --ignore=^/\\.github",
+    "dist:win": "electron-packager . Porthole95 --platform=win32 --arch=x64 --out=dist --overwrite --prune=true --ignore=^/dist --ignore=^/node_modules --ignore=^/\\.github",
     "dist": "npm run dist:linux && npm run dist:win"
   },
   "devDependencies": {

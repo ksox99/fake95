@@ -1,0 +1,116 @@
+MUSIC IN THIS FOLDER
+
+Every file here is free to use for anything. The compositions are old enough to
+be in the public domain, and each typesetter released the edition under CC0 1.0
+(https://creativecommons.org/publicdomain/zero/1.0/) through the Mutopia Project
+(https://www.mutopiaproject.org).
+
+The MIDI files were made from those scores with LilyPond. Some tempos were set
+by ear, and most of the instruments were chosen to sound like a cheap sound card.
+
+MAPLE.MID    Maple Leaf Rag (Scott Joplin, 1899). Typeset by Chris Sawer. Mutopia-2011/11/13-23
+ENTERTNR.MID The Entertainer (Scott Joplin, 1902). Typeset by Chris Sawer. Mutopia-2016/11/25-263
+ELITE.MID    Elite Syncopations (Scott Joplin, 1902). Typeset by Benjamin Bloomfield. Mutopia-2008/09/19-1540
+PINEAPPL.MID Pineapple Rag (Scott Joplin, 1908). Typeset by Coyau. Mutopia-2014/01/12-1899
+WALLST.MID   Wall Street Rag (Scott Joplin, 1909). Typeset by Benjamin Bloomfield. Mutopia-2008/09/19-1543
+MAGNETIC.MID Magnetic Rag (Scott Joplin, 1914). Typeset by Kurt Holtrop. Mutopia-2008/09/08-441
+STLOUIS.MID  The St. Louis Rag (Tom Turpin, 1903). Typeset by Stan Sanderson. Mutopia-2015/01/17-369
+HARLEM.MID   The Harlem Rag (Tom Turpin, 1897). Typeset by Stan Sanderson. Mutopia-2015/01/17-443
+POSSUM.MID   Possum and Taters (Charles Hunter, 1900). Typeset by Maxime Sinclair. Mutopia-2015/08/13-2012
+LIBERTY.MID  The Liberty Bell (John Philip Sousa, 1893). Typeset by Benjamin Bloomfield. Mutopia-2005/11/09-625
+ELCAPITN.MID El Capitan (John Philip Sousa, 1896). Typeset by Benjamin Bloomfield. Mutopia-2005/11/20-600
+KCOTTON.MID  King Cotton (John Philip Sousa, 1895). Typeset by Benjamin Bloomfield. Mutopia-2005/11/20-634
+VENUS.MID    Transit of Venus (John Philip Sousa, 1883). Typeset by George Macon. Mutopia-2008/05/13-1410
+THUNDER.MID  Thunder and Lightning Polka (Johann Strauss II, 1868). Typeset by Stan Sanderson. Mutopia-2005/10/17-610
+GYMNO1.MID   Gymnopedie No. 1 (Erik Satie, 1888). Typeset by Evin Robertson. Mutopia-2014/12/14-37
+GYMNO2.MID   Gymnopedie No. 2 (Erik Satie, 1888). Typeset by Evin Robertson. Mutopia-2012/12/23-38
+GYMNO3.MID   Gymnopedie No. 3 (Erik Satie, 1888). Typeset by Evin Robertson. Mutopia-2012/12/23-39
+ARABESQ.MID  Arabesque No. 1 (Claude Debussy, 1891). Typeset by Keith OHara. Mutopia-2011/10/25-1777
+CLAIR.MID    Clair de Lune (Claude Debussy, 1905). Typeset by Keith OHara. Mutopia-2010/12/21-1778
+TROLLHAL.MID In the Hall of the Mountain King (Edvard Grieg, 1875). Typeset by Coyau. Mutopia-2013/12/07-1888
+ASE.MID      Ase's Death (Edvard Grieg, 1875). Typeset by Deborah Lowrey. Mutopia-2013/03/22-246
+TROLLS.MID   March of the Trolls (Edvard Grieg, 1891). Typeset by Anonymous. Mutopia-2015/06/14-2014
+MOUNTAIN.MID The Mountaineer's Song (Edvard Grieg, 1905). Typeset by Ted Stanion. Mutopia-2009/02/11-1628
+PATHETIQ.MID Pathetique, 2nd movement (Beethoven, 1798). Typeset by Chris Sawer. Mutopia-2011/10/25-295
+MOONLITE.MID Moonlight, for two guitars (Beethoven, 1801). Typeset by Jeffrey Olson. Mutopia-2016/01/21-2101
+FURELISE.MID Fur Elise (Beethoven, 1810). Typeset by Stelios Samelis. Mutopia-2015/08/18-931
+MENUETT.MID  Menuett in E-flat (Beethoven, 1785). Typeset by Stelios Samelis. Mutopia-2007/01/07-904
+SONATA25.MID Sonata No. 25, Vivace (Beethoven, 1809). Typeset by Stelios Samelis. Mutopia-2007/04/15-957
+AIR.MID      Air on the G String (J. S. Bach, 1731). Typeset by Mike Blackstock. Mutopia-2008/10/28-1534
+TOCCATA.MID  Toccata and Fugue in D minor (J. S. Bach, c. 1704). Typeset by Anonymous. Mutopia-2011/09/11-1780
+PRELUDE1.MID Prelude in C (J. S. Bach, 1722). Typeset by Tobias Erbsland. Mutopia-2011/09/12-5
+FUGUE1.MID   Fugue in C (J. S. Bach, 1722). Typeset by Andreas Scherer. Mutopia-2013/03/22-4
+ARTFUGUE.MID Art of Fugue, Contrapunctus I (J. S. Bach, c. 1745). Typeset by Pierre-Luc Gauthier. Mutopia-2016/07/21-693
+INVENT8.MID  Invention No. 8 (J. S. Bach, 1723). Typeset by Allen Garvin. Mutopia-2008/06/15-61
+INVENT13.MID Invention No. 13 (J. S. Bach, 1723). Typeset by Allen Garvin. Mutopia-2008/06/15-59
+INVENT14.MID Invention No. 14 (J. S. Bach, 1723). Typeset by Allen Garvin. Mutopia-2008/06/15-72
+SICILIAN.MID Siciliano (J. S. Bach). Typeset by Mike Blackstock. Mutopia-2008/09/01-1535
+ALLATURK.MID Sonata in A, Variation III (Mozart, 1783). Typeset by Stelios Samelis. Mutopia-2005/10/29-617
+FANTASIA.MID Fantasy in D minor (Mozart, 1782). Typeset by Andrés Necochea. Mutopia-2015/07/09-2034
+TWINKLE.MID  Ah! Vous dirai-je, Maman (Mozart, 1782). Typeset by Jeffrey Olson. Mutopia-2018/12/07-2236
+MENUET2.MID  Minuet, age six (Mozart, 1762). Typeset by Nicolas Morant. Mutopia-2016/11/30-1770
+SYMPH25.MID  Symphony No. 25, 1st movement (Mozart, 1773). Typeset by Stelios Samelis. Mutopia-2008/04/16-1380
+WALTZE18.MID Grande Valse Brillante (Chopin, 1833). Typeset by Michael Tyznik. 
+SUFFOCAT.MID Prelude in E minor (Chopin, 1839). Typeset by Magnus Lewis-Smith. Mutopia-2016/10/28-468
+FUNERAL.MID  Prelude in C minor (Chopin, 1839). Typeset by Magnus Lewis-Smith. Mutopia-2011/06/19-472
+REVOLUT.MID  Revolutionary Etude (Chopin, 1831). Typeset by Roland Goretzki. Mutopia-2018/05/15-743
+BWALTZ.MID   Waltz in B minor (Chopin, 1829). Typeset by Roland Goretzki. Mutopia-2013/03/23-511
+ARABSQ25.MID Arabesque, for small hands (Friedrich Burgmuller, 1852). Typeset by Bas Wassink. Mutopia-2013/01/12-203
+INNOCENC.MID Innocence (Friedrich Burgmuller, 1852). Typeset by Bas Wassink. Mutopia-2013/01/12-214
+LACHASSE.MID The Chase (Friedrich Burgmuller, 1852). Typeset by Bas Wassink. Mutopia-2013/01/12-220
+STYRIENN.MID La Styrienne (Friedrich Burgmuller, 1852). Typeset by Bas Wassink. Mutopia-2013/01/12-225
+CANDEUR.MID  Candour (Friedrich Burgmuller, 1852). Typeset by Bas Wassink. Mutopia-2013/01/12-202
+TAMBOURN.MID Tambourin (Jean-Philippe Rameau, 1724). Typeset by Ludovic Sardain. Mutopia-2015/01/17-487
+SAUVAGES.MID Les Sauvages (Jean-Philippe Rameau, 1728). Typeset by Ludovic Sardain. Mutopia-2013/02/21-407
+PLAINTES.MID Les Tendres Plaintes (Jean-Philippe Rameau, 1724). Typeset by Ludovic Sardain. Mutopia-2013/03/22-414
+SCARLATI.MID Sonata in C (Domenico Scarlatti). Typeset by Bas Wassink. Mutopia-2013/01/08-139
+IMPERTIN.MID Impertinence (G. F. Handel). Typeset by Bas Wassink. Mutopia-2013/02/21-154
+GAVOTTE.MID  Gavotte (G. F. Handel). Typeset by Bas Wassink. Mutopia-2013/02/21-151
+SALTAREL.MID Saltarello (Vincenzo Galilei, 1584). Typeset by Federico Bruni. Mutopia-2014/02/23-110
+PAVAN.MID    Pavan No. 2 (Luis Milan, 1536). Typeset by jeff covey <jeff.covey@pobox.com>. Mutopia-2013/01/06-24
+GREENSLV.MID Greensleeves, for accordion (Traditional). Typeset by Ralf Axel Gehlert. Mutopia-2008/01/20-1265
+GREENDIV.MID Greensleeves to a Ground (Anonymous, 1684). Typeset by Allen Garvin. Mutopia-2009/12/15-1730
+LAGRIMA.MID  Lagrima (Francisco Tarrega, 1891). Typeset by Jeffrey Olson. Mutopia-2016/01/24-2103
+ADELITA.MID  Adelita (Francisco Tarrega, 1891). Typeset by Jeffrey Olson. Mutopia-2016/01/24-2102
+ETUDE7.MID   Etude No. 7 (Matteo Carcassi, 1853). Typeset by Jeff Covey. Mutopia-2012/12/01-300
+FANDANGO.MID Spanish Fandango (Henry Worrall, 1860). Typeset by David McNamara. Mutopia-2015/07/23-2036
+CLAIRLUN.MID Au Clair de la Lune (Traditional, arr. Horetzky). Typeset by Stan Sanderson. Mutopia-2007/11/10-1111
+TYROLIAN.MID Tyrolian Air (Traditional, arr. Horetzky). Typeset by Stan Sanderson. Mutopia-2007/11/10-1104
+BELLEQUI.MID Belle qui tiens ma vie (Thoinot Arbeau, 1589). Typeset by Peter Chubb. Mutopia-2009/08/05-1
+CRICKET.MID  The Cricket (Josquin des Prez, c. 1500). Typeset by Peter Chubb. Mutopia-2009/09/07-339
+BRINDISI.MID Brindisi, La Traviata (Giuseppe Verdi, 1853). Typeset by Alberto Corella. Mutopia-2008/01/13-1215
+NAPOLI.MID   Neapolitan Dance (Tchaikovsky, 1876). Typeset by Laurence Sardain. Mutopia-2006/12/22-896
+SOLDIERS.MID March of the Wooden Soldiers (Tchaikovsky, 1878). Typeset by Anonymous. Mutopia-2015/01/17-1806
+OLDFRNCH.MID Old French Song (Tchaikovsky, 1878). Typeset by David McNamara. Mutopia-2015/11/27-2080
+MORNPRAY.MID Morning Prayer (Tchaikovsky, 1878). Typeset by Rem Zolotykh. Mutopia-2015/07/09-2032
+JANUARY.MID  January, By the Hearth (Tchaikovsky, 1876). Typeset by Till Rettig. Mutopia-2007/11/26-1171
+FARLANDS.MID Of Foreign Lands and People (Robert Schumann, 1838). Typeset by Ying-Chun Liu. Mutopia-2006/01/01-354
+TRAUMREI.MID Traumerei (Robert Schumann, 1838). Typeset by Ying-Chun Liu. Mutopia-2005/12/27-504
+PROMENAD.MID Promenade (Modest Mussorgsky, 1874). Typeset by stelios. Mutopia-2016/12/31-475
+LANCERS.MID  The Lancers (Felix Yaniewicz, c. 1817). Typeset by Martin Usher. Mutopia-2006/02/25-681
+SCRIABIN.MID Prelude, Op. 59 (Alexander Scriabin, 1911). Typeset by Federico Bruni. Mutopia-2014/02/24-445
+HARDTIME.MID Hard Times Come Again No More (Stephen Foster, 1854). Typeset by Stan Sanderson. Mutopia-2014/03/24-371
+HOMESWET.MID Home, Sweet Home (Henry Bishop, 1823). Typeset by Stan Sanderson. Mutopia-2017/11/24-435
+SILENT.MID   Silent Night (Franz Gruber, 1818). Typeset by Peter Chubb. Mutopia-2013/01/06-81
+ADESTE.MID   Adeste Fideles (John F. Wade). Typeset by Matt Corks. Mutopia-2014/08/05-367
+WENCESLS.MID Good King Wenceslas (Traditional). Typeset by James Kilfiger. Mutopia-2007/01/10-905
+MARSEILL.MID La Marseillaise (Rouget de Lisle, 1792). Typeset by Coyau. Mutopia-2013/12/08-1891
+NEARER.MID   Nearer, My God, to Thee (Lowell Mason, 1856). Typeset by Ross Uber. Mutopia-2007/09/11-1034
+ABIDE.MID    Abide With Me (William Monk, 1861). Typeset by Steve Dunlop. Mutopia-2008/01/13-1241
+ETERNAL.MID  Eternal Father (John Dykes, 1861). Typeset by Steve Dunlop. Mutopia-2008/01/13-1260
+LULLABY.MID  Lullaby (Brahms, 1868). Typeset by Diego Guillen. Mutopia-2014/08/05-481
+WALTZ15.MID  Waltz No. 15 (Brahms, 1865). Typeset by Brian D. Rude. Mutopia-2006/07/30-794
+SICILIEN.MID Sicilienne (Gabriel Faure, 1898). Typeset by Federico Bruni. Mutopia-2014/02/23-636
+DOLLY.MID    Berceuse, Dolly (Gabriel Faure, 1893). Typeset by Mike Blackstock. Mutopia-2008/09/01-1536
+BANZAI.MID   Banzai Bushi (Traditional, Japan). Typeset by Anonymous. Mutopia-2010/04/04-1759
+CHIDORI.MID  Chidori Meimei (Traditional, Japan). Typeset by Anonymous. Mutopia-2010/04/04-1765
+NISSHIN.MID  Nisshin Danpan (Traditional, Japan). Typeset by Anonymous. Mutopia-2010/04/04-1766
+TORCHES.MID  Marche aux Flambeaux (F. Scotson Clark). Typeset by J. Hahn. Mutopia-2006/10/16-851
+TOWERSON.MID Sonata 21, for a tower (Johann Pezel, 1670). Typeset by U. Weigelt. Mutopia-2013/03/23-1649
+SONATINA.MID Sonatina in C (Muzio Clementi, 1797). Typeset by Brian D. Rude. Mutopia-2016/11/30-804
+RONDO.MID    Rondo (Johann Wanhal). Typeset by Bas Wassink. Mutopia-2013/01/13-192
+GONDOLA.MID  Venetian Gondola Song (Mendelssohn, 1835). Typeset by Ryan Prince. Mutopia-2010/02/03-1741
+MOMENT3.MID  Moment Musical No. 3 (Schubert, 1823). Typeset by Claude Chaudron. Mutopia-2007/08/11-1023
+SPINNING.MID Gretchen at the Spinning Wheel (Schubert, 1814). Typeset by Maurizio Tomasi. Mutopia-2013/02/21-503
+AMARYLLS.MID Amaryllis (Arr. Alfred Pease). Typeset by Stan Sanderson. Mutopia-2005/10/09-606
+LORELEY.MID  The Loreley (Friedrich Silcher, 1837). Typeset by Stan Sanderson. Mutopia-2017/11/24-438

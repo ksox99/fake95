@@ -1,5 +1,5 @@
 // ---------- the disk: a fixed tree of oddities plus whatever you save ----------
-const T=(name,data)=>({name,type:'txt',data}),D=(name,kids,ic)=>({name,type:'dir',kids,icon:ic}),A=id=>({name:APPS[id]?.name||id,type:'app',app:id}),M=(name,msg,ic)=>({name,type:'msg',data:msg,icon:ic});
+const T=(name,data)=>({name,type:'txt',data}),D=(name,kids,ic)=>({name,type:'dir',kids,icon:ic}),A=id=>({name:APPS[id]?.name||id,type:'app',app:id}),M=(name,msg,ic)=>({name,type:'msg',data:msg,icon:ic}),N=(...k)=>k.map(k=>({name:k+'.MID',type:'mid',tune:k}));
 const FS={
   root:null,
   build(){this.root=D('My Stuff',[
@@ -9,21 +9,22 @@ const FS={
         T('README.TXT','PORTHOLE 95\n(c) 1995 Pellucid Systems, Inc.\n\nThank you for looking through Porthole.\n\nWHAT\'S NEW\n * Portholes may now overlap, if they both agree\n * The clock goes forwards\n * Up to 16 colours of teal\n * Long file names, such as "Letter to the bank about the smell.txt"\n\nKNOWN ISSUES\n * Do not open the seventh folder first.\n * If your cursor turns into a small hand, let it hold something.\n * Some users have reported a hum. The hum has been reported to the hum team.'),
         M('KERNEL32.DLL','This file is holding everything up. Please put it down slowly.','chip'),M('MOUSE.DRV','Squeak.','chip'),M('TEAL.PAL','All sixteen teals are present and accounted for.','chip'),
         T('ERRORS.LOG','10:01  Tea detected near keyboard\n10:02  Tea detected in keyboard\n10:02  kkkkkkkkkkkkkkkkkkkkkkkkkkkk\n10:14  Keyboard replaced\n10:15  Tea detected near keyboard')]),
+      D('MEDIA',[A('midi'),D('RAGS',N('MAPLE','ENTERTNR','ELITE','PINEAPPL','WALLST','STLOUIS','HARLEM','POSSUM')),D('MARCHES',N('LIBERTY','ELCAPITN','KCOTTON','VENUS','MARSEILL')),D('CLASSICS',N('FURELISE','TOCCATA','CLAIR','SYMPH25','REVOLUT','PATHETIQ','BRINDISI','WALTZE18','PROMENAD','JANUARY','FANTASIA')),D('DANCES',N('THUNDER','LANCERS','NAPOLI','AMARYLLS','MOMENT3')),D('OLD',N('GREENDIV','PAVAN','BELLEQUI','CRICKET','SAUVAGES','TOWERSON')),D('HYMNS',N('ABIDE','NEARER','ETERNAL','TORCHES','MORNPRAY')),D('DECEMBER',N('SILENT','ADESTE','WENCESLS')),D('SHAMISEN',N('BANZAI','CHIDORI','NISSHIN')),T('CREDITS.TXT','All of the music on this machine is out of copyright, and was typeset by volunteers at the Mutopia Project, mutopiaproject.org, who gave it away for any use (CC0).\n\nThey did it properly. What the sound card does to it is not their fault.')]),
       D('GAMES',['gloom','dagger','cavity','yak','justwin','derby','snek','turnips'].map(A)),
       D('ARCADE',['plumb','eggwall','golf','crumbs','lander','tilt','commute','boxes','pairs','patience'].map(A)),
       D('OFFICE',['sums','banner','cards','planner','purse','clipart','typist','recipes','slides','lister','memo','orgchart','fax','sched','training'].map(A)),
       D('CREATIVE',['smudge','forge','knead','melt','beetle'].map(A)),
       D('LEARNING',['shop','omni','lamp'].map(A)),
-      D('DO NOT',[D('REALLY',[D('OK FINE',[T('WELL.TXT','Well, you got here. There is nothing down here but a file about how there is nothing down here.\n\nWhile you\'re in, though: in DOS, try CELLAR.\nBring something for the dark.\n\n     - the night technician'),M('A NICE ROCK','It is a nice rock. You put it back.','info')])])]),
+      D('DO NOT',[D('REALLY',[D('OK FINE',[{name:'DOWNHERE.MID',type:'mid',tune:'ASE'},T('WELL.TXT','Well, you got here. There is nothing down here but a file about how there is nothing down here.\n\nWhile you\'re in, though: in DOS, try CELLAR.\nBring something for the dark.\n\n     - the night technician'),M('A NICE ROCK','It is a nice rock. You put it back.','info')])])]),
       T('AUTOEXEC.BAT','@ECHO OFF\nPROMPT $P$G\nSET BLASTER=A220 I5 D1 T4\nSET MOOD=FAIR\nLH MOUSE.COM\nLH CHEESE.COM\nREM Danny if you delete HIMEM.SYS one more time I swear\nPORTHOLE'),
       T('CONFIG.SYS','DEVICE=C:\\DOS\\HIMEM.SYS\nDEVICE=C:\\DOS\\MIDMEM.SYS\nDEVICE=C:\\DOS\\MEMORIES.SYS /SAD\nDOS=HIGH,UMB\nFILES=40\nBUFFERS=20\nSTACKS=PANCAKES'),
       T('BOOTLOG.TXT','Loading teal ................ OK\nLoading other teal .......... OK\nChecking for basement ....... NOT FOUND\nChecking for basement ....... NOT FOUND\nChecking for basement ....... FOUND\nClosing basement ............ OK')],'drive'),
-    D('Compact Disc (D:)',[A('shovel'),A('openhouse'),A('wander'),A('omni'),T('LINER.TXT','THE BEST OF ON-SCREEN 1995\nOver 650 MEGABYTES!\n\nIncludes a virtual house, an encyclopedia written mostly by Gerald, and a video of a horse the size of a postage stamp.\n\n(The horse is normal size. The video is the size of a postage stamp.)')],'cd'),
+    D('Compact Disc (D:)',[A('shovel'),A('openhouse'),A('wander'),A('omni'),D('MUSIC',N('GYMNO1','GYMNO2','GYMNO3','ARABESQ','TRAUMREI','LORELEY')),T('LINER.TXT','THE BEST OF ON-SCREEN 1995\nOver 650 MEGABYTES!\n\nIncludes a virtual house, an encyclopedia written mostly by Gerald, and a video of a horse the size of a postage stamp.\n\n(The horse is normal size. The video is the size of a postage stamp.)')],'cd'),
     D('The Neighbors',[
-      D('DEB-UPSTAIRS',[T('shopping.txt','milk\neggs\nlonger ladder\nquieter shoes'),T('note to downstairs.txt','Hi! It\'s Deb. I can see your computer from mine. You have a lot of teal.\n\nIf you find any marbles, they came through my ceiling, so they may be from even further up.')],'pc'),
-      D('WORKSTATION-9',[T('monday.txt','Moved the boxes from Room 9 to Room 12.'),T('tuesday.txt','Moved the boxes from Room 12 to Room 9.'),T('wednesday.txt','Asked what is in the boxes.'),T('friday.txt','Moved the boxes.')],'pc'),
+      D('DEB-UPSTAIRS',[T('shopping.txt','milk\neggs\nlonger ladder\nquieter shoes'),T('note to downstairs.txt','Hi! It\'s Deb. I can see your computer from mine. You have a lot of teal.\n\nIf you find any marbles, they came through my ceiling, so they may be from even further up.'),...N('LULLABY','CLAIRLUN','HOMESWET')],'pc'),
+      D('WORKSTATION-9',[T('monday.txt','Moved the boxes from Room 9 to Room 12.'),T('tuesday.txt','Moved the boxes from Room 12 to Room 9.'),T('wednesday.txt','Asked what is in the boxes.'),T('friday.txt','Moved the boxes.'),{name:'HOLD.MID',type:'mid',tune:'AIR'}],'pc'),
       D('PRINTER',[M('Job 1 of 4,011','PC LOAD LETTERBOX','warn'),T('status.txt','I am out of cyan. Not the ink. In general.')],'pc'),
-      D('(no name)',[M('knock','You knock. After a while, something clicks twice.\n\nIt is the hard disk. It was your own hard disk.','pc')],'pc')],'net'),
+      D('(no name)',[M('knock','You knock. After a while, something clicks twice.\n\nIt is the hard disk. It was your own hard disk.','pc'),{name:'TRACK00.MID',type:'mid',tune:'SCRIABIN'}],'pc')],'net'),
     D('My Files',null,'opened'),
   ],'pc');return this.root},
   user(n){return Save.d.files.find(f=>f.name===n&&!f.bin)},
@@ -32,7 +33,7 @@ const FS={
     if(!Save.put()){if(o)Object.assign(o,old);else Save.d.files.pop();Save.put();OS.msg('Disk full','There is no room left on the disk. Delete a drawing and empty the bin, then try again.','stop');return false}FS.refresh();return true},
   kids(d){return d.kids||Save.d.files.filter(f=>!f.bin)},
   icon(f){return f.icon||(f.type==='dir'?'folder':f.type==='app'?APPS[f.app]?.icon:f.type)},
-  open(f){if(f.type==='dir')OS.run('files',f);else if(f.type==='app')OS.run(f.app);else if(f.type==='txt')OS.run('notepad',f);else if(f.type==='pic')OS.run('viewer',f);else if(f.type==='msg')OS.msg(f.name,f.data,f.icon||'info');else if(f.type==='tune')OS.run('beetle',f);else if(f.type==='bas')OS.run('basic',f)},
+  open(f){if(f.type==='dir')OS.run('files',f);else if(f.type==='app')OS.run(f.app);else if(f.type==='txt')OS.run('notepad',f);else if(f.type==='pic')OS.run('viewer',f);else if(f.type==='msg')OS.msg(f.name,f.data,f.icon||'info');else if(f.type==='tune')OS.run('beetle',f);else if(f.type==='bas')OS.run('basic',f);else if(f.type==='mid')OS.run('midi',f)},
   refresh(){for(const w of OS.wins)w.fsrefresh?.()},
   recent(){const l=Save.d.files.filter(f=>!f.bin).slice(-10).map(f=>[f.name,()=>this.open(f),{icon:this.icon(f)}]);return l.length?l:[['(nothing saved yet)',null,{dim:true}]]},
   find(path){let d=this.root;for(const p of path){d=this.kids(d).find(k=>k.name.toLowerCase()===p.toLowerCase());if(!d)return null}return d}
@@ -64,7 +65,8 @@ app('help','Porthole Help','help','Accessories',()=>{const w=OS.open({title:'Por
 <h2>Play something</h2><a data-run=gloom>GLOOM</a> has shooting. <a data-run=cavity>Cavity</a> has teeth. <a data-run=yak>Yak Downhill</a> has both a yak and a hill.
 <h2>Stare at something</h2><a data-run=melt>MELT</a>, <a data-run=soup>Soup</a>, <a data-run=openhouse>Open House</a>, or any screen saver in the Begin menu.
 <h2>Go somewhere</h2>Dial up the <a data-run=net>Navigatrix</a> and browse. Some sites give you programs to keep.
-<h2>Hear it properly</h2>In <a data-run=sndset>Sound Card Setup</a> you can swap the wave card for an FM card, or for nothing but the PC speaker.
+<h2>Hear it properly</h2>In <a data-run=sndset>Sound Card Setup</a> you can swap the wave card for an FM card, or for nothing but the PC speaker. All the music goes through it.
+<h2>Music</h2><a data-run=midi>Media Whistle</a> plays the 106 .MID files on this machine, with nine kinds of moving picture. Click the picture to change it; double-click to make it fill the screen. Many programs hum to themselves: the ♫ by the clock turns that off.
 <h2>My marbles are missing</h2>That is not a question, but see <a data-run=marbles>Lost Marbles</a>.
 <h2>Moving about</h2>Double-click (or tap) an icon to open it. Drag title bars. Right-click things. Games use the arrow keys; click the picture first.
 <h2>I would like to stop</h2>Begin, then Shut Down.`,onclick:e=>{const r=e.target.dataset?.run;if(r)OS.run(r)}}));return w},{single:true});

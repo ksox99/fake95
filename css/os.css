@@ -78,3 +78,5 @@ fieldset{border:1px solid var(--lo);outline:1px solid var(--hi);margin:0;padding
 .mtoast{position:absolute;left:50%;top:18%;transform:translateX(-50%);padding:14px 20px;text-align:center;z-index:9500;max-width:92%}
 @media(prefers-reduced-motion:reduce){.blink,.mq>span{animation:none}.mq>span{padding-left:0;white-space:normal}}
 #os .term input{background:transparent;color:inherit;box-shadow:none;border:0;outline:0}
+
+.tune{display:flex;gap:8px;padding:1px 6px;cursor:default;white-space:nowrap}.tune b{font-weight:400;flex:1;overflow:hidden;text-overflow:ellipsis}.tune span{opacity:.65;overflow:hidden;text-overflow:ellipsis;max-width:45%}.tune i{font-style:normal;width:34px;text-align:right}.tune.on{background:#000080;color:#fff}
