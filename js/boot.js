@@ -7,7 +7,7 @@ const floppySeek=()=>{for(let i=0;i<9;i++)Snd.note(i%3?92:74,{t:i*.09,d:.07,type
 
 // Now and then the computer does something by itself. Never often, never loud, never explained.
 const ODD=[()=>disk(26),()=>disk(40),floppySeek,()=>OS.msg('','','info',['OK']),()=>OS.msg('Porthole','The operation completed successfully.'),()=>OS.msg('Porthole','Still here.','help',['OK']),()=>{Buddy.away=9},()=>{document.body.style.cursor='wait';disk(8);setTimeout(()=>document.body.style.cursor='',5000)},
-  ()=>{const n='New Text Document ('+rint(2,9)+').txt';if(!FS.user(n))FS.save(n,'txt',pick(['asdf asdf asdfasdf','TEST','remember to','milk\nbread\nthe other key','dear','is this thing','1. \n2. \n3. ask about the door\n4. ','11 11 11 11 11 1l 11 11']))},
+  ()=>{const n='New Text Document ('+rint(2,9)+').txt';if(!FS.user(n))FS.save(n,'txt',pick(['asdf asdf asdfasdf','TEST','remember to','milk\nbread\nthe other key','dear','is anyone','1. \n2. \n3. ask about the door\n4. ','11 11 11 11 11 1l 11 11']))},
   ()=>{const c=$('#tray span');if(c){const o=c.textContent;c.textContent='12:00 AM';setTimeout(()=>c.textContent=o,3500)}},()=>{const w=OS.open({title:'',icon:'logo',w:120,h:40});setTimeout(()=>w.close(),1400)},()=>OS.msg('PRINTER','Printing 1 page.','info'),()=>{Snd.note(2093,{d:.05,type:'square',v:.02});}];
 let oddAt=performance.now()+rnd(150,280)*1000;setInterval(()=>{if(!OS.ready||Saver.on||performance.now()<oddAt||Saver.idle<15||OS.wins.some(w=>w.noidle))return;oddAt=performance.now()+rnd(200,480)*1000;pick(ODD)()},4000);
 

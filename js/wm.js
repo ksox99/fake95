@@ -7,7 +7,7 @@ const rate=(id,d3)=>{if(FPSOF[id])return FPSOF[id];const h=[...String(id||'x')].
 const OS={wins:[],z:10,S:1,active:null,
   run(id,arg){const a=APPS[id];if(!a)return;Snd.init();
     if(a.single){const w=this.wins.find(w=>w.app===id);if(w){w.focus();w.onarg?.(arg);return w}}
-    this.cur=id;let w;try{w=a.run(arg)}catch(e){console.error(e);this.msg(a.name,`${a.name} has performed a thing it is not allowed to perform and will be sent to its room.\n\n${e.message}`,'stop')}
+    this.cur=id;let w;try{w=a.run(arg)}catch(e){console.error(e);this.msg(a.name,`${a.name} has performed an illegal operation and will be shut down.\n\nIf the problem persists, contact the program vendor.\n\n${e.message}`,'stop')}
     this.cur=null;Buddy?.notice(id);return w},
   // Set95.res is '' (fill the window) or '800x600' and so on: a fixed desktop, scaled to fit with black round it like a real tube
   X0:0,Y0:0,
@@ -122,12 +122,12 @@ function beginMenu(){
     ['Settings',[['Display',()=>OS.run('display'),{icon:'display'}],['Sound Card Setup',()=>OS.run('sndset'),{icon:'chip'}],['Doorknob Helper',()=>Buddy.toggle(),{icon:'knob'}],['Forget Everything...',forget,{icon:'stop'}]],{icon:'chip'}],
     ['Screen Savers',Object.keys(SAVERS).map(n=>[n,()=>Saver.start(n),{icon:'saver'}]),{icon:'saver'}],
     ['Help',()=>OS.run('help'),{icon:'help'}],
-    ['Run...',async()=>{const s=await OS.ask('Run','Type the name of a program, folder, or worry.');if(s)runName(s)||OS.msg(s,`Cannot find "${s}". Have you looked behind the monitor?`,'stop')},{icon:'run'}],'-',
+    ['Run...',async()=>{const s=await OS.ask('Run','Type the name of a program, folder, or document, and Porthole will open it for you.');if(s)runName(s)||OS.msg(s,`Cannot find "${s}". Make sure that the name is correct, and then try again.`,'stop')},{icon:'run'}],'-',
     ['Shut Down...',()=>shutdown(),{icon:'off'}]],0,OS.H+2,{big:true,cls:'begin',up:true});
   m.append(el('div',{class:'spine'},'Porthole 95'));$('#begin').classList.add('on');m.onshut=()=>$('#begin').classList.remove('on')}
 function runName(s){s=s.toLowerCase().trim().replace(/\.(exe|com|bat)$/,'');const a=Object.values(APPS).find(a=>a.id===s||a.name.toLowerCase()===s||a.exe===s);if(a&&(!a.need||Set95.installed.includes(a.id))){OS.run(a.id);return a}
-  if(s==='marble'){OS.msg('Run','No. You have to FIND them.','info');return true}return null}
-async function forget(){if(await OS.msg('Forget Everything','This erases your drawings, your marbles, your settings and whatever is in the jar.\n\nThe computer will not miss them. Will you?','warn',['Forget','Keep'])===0){Save.wipe();location.reload()}}
+  if(s==='marble'){OS.msg('Run','They cannot be opened from here.','info');return true}return null}
+async function forget(){if(await OS.msg('Forget Everything','This erases your drawings, your marbles, your settings and whatever is in the jar.\n\nThis cannot be undone.','warn',['Forget','Keep'])===0){Save.wipe();location.reload()}}
 function taskbar(){
   const clk=el('span'),tick=()=>clk.textContent=new Date().toLocaleTimeString([],{hour:'numeric',minute:'2-digit'});tick();setInterval(tick,5000);
   const spk=icon('snd',16);spk.style.cursor='pointer';spk.onpointerdown=e=>{e.stopPropagation();OS.closeMenus();const r=el('input',{type:'range',min:0,max:1,step:.05,value:Set95.vol,id:'vol',oninput:()=>Snd.volume(+r.value),onchange:()=>Snd.ding()});const m=OS.menu([],OS.W-150,OS.H,{up:true});m.append(el('div',{style:'display:block;width:130px'},'Volume',r));m.style.top=OS.H-m.offsetHeight+'px'};
@@ -138,25 +138,25 @@ addEventListener('resize',()=>{OS.size();desktop();for(const w of OS.wins){w.el.
 
 // ---------- marbles ----------
 const MARBLES=[
-  ['bin','Bin Blue','#2a7ad0','Somebody threw this one away. Look where things are thrown.'],
+  ['bin','Bin Blue','#2a7ad0','Somebody threw this one away.'],
   ['paint','Bang Red','#e03030','Some pictures are finished. Others need to go off with a bang.'],
   ['gloom','Gloom Green','#30a030','In the first corridor of GLOOM, one wall is only pretending.'],
   ['pool','Chlorine','#30d0d0','Where the tiles are wet and nobody swims, walk to the far end.'],
   ['cellar','Cellar Amber','#e09020','DOS has a cellar. Something down there is round and wants a light.'],
   ['web','Ring Pink','#ff60b0','Follow the web ring all the way round until it bites its tail.'],
-  ['shop','Penny Purple','#9040d0','The number shop has a till. The till goes up to 10. The till likes 7. A lot.'],
+  ['shop','Penny Purple','#9040d0','The number shop has a till. Seven, seven times.'],
   ['soup','Primordial','#a0c020','Stir the soup until everybody is in it. Then add salt.'],
   ['device','Seventh','#f0f0f0','The Device opens for people who can match a shape by ear.'],
   ['lamp','Lamplight','#ffe040','Tell Dr. Lamp what you have lost.'],
-  ['tooth','Enamel','#f0e8d0','Leave a mouth cleaner than you found it.'],
-  ['chain','Bad Luck Black','#303030','Forward this to seven friends or else.'],
+  ['tooth','Enamel','#f0e8d0','Finish a patient in Cavity.'],
+  ['chain','Bad Luck Black','#303030','One of your letters asks to be sent to seven people. Send it.'],
 ];
 function marble(id){if(Save.d.marbles.includes(id))return false;const m=MARBLES.find(m=>m[0]===id);if(!m)return false;Save.d.marbles.push(id);Save.put();
   const n=Save.d.marbles.length,c=canv(96,96),g=c.getContext('2d');let t=0;Snd.seq([72,76,79,84,88],.09,{type:'sine',d:.5,v:.14});
   const box=el('div',{class:'mtoast out'},c,el('div',{style:'font-weight:700;margin:6px 0 3px'},`You found a marble: ${m[1]}`),el('div',{},n<12?`${n} of 12. It goes in the bag.`:'That is all twelve. Something upstairs just unlocked.'));$('#os').append(box);
-  const iv=setInterval(()=>{t++;drawMarble(g,48,48,40,m[2],t*.12)},40);setTimeout(()=>{clearInterval(iv);box.remove();if(n>=12&&!Save.d.flags.attic){Save.d.flags.attic=1;Save.put();desktop();Snd.tada();OS.msg('The Attic','A door has appeared on your desktop. It was always there. You just needed to be carrying enough glass.','door')}},4200);
+  const iv=setInterval(()=>{t++;drawMarble(g,48,48,40,m[2],t*.12)},40);setTimeout(()=>{clearInterval(iv);box.remove();if(n>=12&&!Save.d.flags.attic){Save.d.flags.attic=1;Save.put();desktop();Snd.tada();OS.msg('The Attic','There is a new door on your desktop.','door')}},4200);
   OS.wins.find(w=>w.app==='marbles')?.refresh?.();return true}
 function drawMarble(g,x,y,r,col,a){g.save();g.clearRect(x-r-2,y-r-2,r*2+4,r*2+4);ball(g,x,y,r,col);g.beginPath();g.arc(x,y,r*.93,0,TAU);g.clip();g.lineWidth=r*.16;for(let k=0;k<3;k++){g.strokeStyle=['#fffc','#ffd23fcc','#ff5a3acc'][k];g.beginPath();for(let i=-r;i<=r;i+=2){const yy=y+Math.sin(i/r*2.4+a+k*2.1)*r*.5*Math.cos(i/r*1.4);i===-r?g.moveTo(x+i,yy):g.lineTo(x+i,yy)}g.stroke()}g.restore();g.fillStyle='#fffb';g.beginPath();g.ellipse(x-r*.35,y-r*.45,r*.2,r*.12,-.6,0,TAU);g.fill()}
 app('marbles','Lost Marbles','bag','Unexplained',()=>{const w=OS.open({title:'Lost Marbles',icon:'bag',w:420,h:330});
-  w.refresh=()=>{w.body.replaceChildren(el('div',{class:'pad',style:'line-height:1.4'},'Twelve marbles rolled out of a hole in the bag and into the programs. Click a gap for a hint.'),el('div',{class:'pad in grow scroll',style:'display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:8px;align-content:start'},...MARBLES.map(m=>{const got=Save.d.marbles.includes(m[0]),c=canv(56,56),g=c.getContext('2d');if(got)drawMarble(g,28,28,25,m[2],m[1].length);else new Px(g).e(28,28,25,25,'#ddd','#888').t('?',28,17,'#888',22,'Arial','center');return el('div',{style:'text-align:center',onclick:()=>{if(got){Snd.note(rnd(900,1800),{type:'sine',d:.4});return}hint.textContent=m[3]}},c,el('div',{},got?m[1]:'???'))})),hint);w.status(`${Save.d.marbles.length} of 12 found`)};
+  w.refresh=()=>{w.body.replaceChildren(el('div',{class:'pad',style:'line-height:1.4'},'A bag of marbles went missing in this computer in 1995. Click an empty place for a hint.'),el('div',{class:'pad in grow scroll',style:'display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:8px;align-content:start'},...MARBLES.map(m=>{const got=Save.d.marbles.includes(m[0]),c=canv(56,56),g=c.getContext('2d');if(got)drawMarble(g,28,28,25,m[2],m[1].length);else new Px(g).e(28,28,25,25,'#ddd','#888').t('?',28,17,'#888',22,'Arial','center');return el('div',{style:'text-align:center',onclick:()=>{if(got){Snd.note(rnd(900,1800),{type:'sine',d:.4});return}hint.textContent=m[3]}},c,el('div',{},got?m[1]:'???'))})),hint);w.status(`${Save.d.marbles.length} of 12 found`)};
   const hint=el('div',{class:'pad',style:'min-height:32px;font-weight:700'},'');w.refresh();return w},{single:true});
