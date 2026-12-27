@@ -11,9 +11,16 @@ itself again each time you boot. Twelve marbles are hidden somewhere.
 
 ## Run it
 
-Open `index.html` in a browser. Nothing needs building and nothing goes online.
+Double-click a launcher:
 
-For its own full-screen window, with [Node](https://nodejs.org) installed:
+- **Windows:** `play-windows.bat`
+- **Linux:** `play-linux.sh` (choose *Run* if asked)
+
+With [Node](https://nodejs.org) installed it gets its own full-screen window; the
+first start downloads what that needs. Without Node it opens in your browser.
+Opening `index.html` yourself works too. The game itself never goes online.
+
+Or from a terminal:
 
 ```bash
 npm install
