@@ -37,6 +37,17 @@ const OS={wins:[],z:10,S:1,active:null,
         const fit=()=>{const k=Math.min(s.clientWidth/w,s.clientHeight/h)||1;c.style.width=w*k+'px';c.style.height=h*k+'px';c.style.left=(s.clientWidth-w*k)/2+'px';c.style.top=(s.clientHeight-h*k)/2+'px'};
         const ro=new ResizeObserver(fit);ro.observe(s);this.onclose(()=>ro.disconnect());fit();
         c.pt=e=>{const r=c.getBoundingClientRect();return[(e.clientX-r.left)*w/r.width,(e.clientY-r.top)*h/r.height]};c.g=c.getContext('2d',{willReadFrequently:false});c.g.imageSmoothingEnabled=false;c.stage=s;return c},
+      // first-person games keep the mouse while they are in front. Menus, messages and o.free() let it go for a moment; Esc lets it go until the next click.
+      // where the browser refuses (some embedded pages) nothing breaks: on() stays false and dragging still works
+      grab(c,o={}){let want=true,ours=false,no=0,was=false,ht=0;const on=()=>document.pointerLockElement===c,ok=()=>!win.dead&&OS.active===win&&!OS.menus.length&&!Saver.on&&!o.free?.(),tip=el('div',{class:'lookhint'});c.stage.append(tip);
+        const hint=t=>{tip.textContent=t;tip.style.opacity=1;clearTimeout(ht);ht=setTimeout(()=>tip.style.opacity=0,2600)},bad=()=>{if(++no>14)want=false},take=()=>{if(on()||!ok())return;try{const q=c.requestPointerLock();q?.catch?.(bad)}catch(e){bad()}},drop=()=>{if(on()){ours=true;document.exitPointerLock()}};
+        const ch=()=>{if(on()){was=true;ours=false;no=0;want=true;if(!win.hinted){win.hinted=1;hint('Press Esc to release the mouse')}}else if(was){was=false;win.keys={};if(!ours){want=!!o.lost?.();no=0;if(!want&&!win.dead)hint('Click here to use the mouse')}ours=false}};
+        document.addEventListener('pointerlockchange',ch);win.timer(()=>{if(on()){if(!ok())drop()}else if(want&&matchMedia('(any-pointer:fine)').matches)take()},160);win.onclose(()=>{document.removeEventListener('pointerlockchange',ch);clearTimeout(ht);if(on())document.exitPointerLock()});
+        return win.look={on,take:()=>{no=0;want=true;take()},toggle(){on()?(want=false,drop()):this.take()}}},
+      // the usual controls on top of that: turn(da,dp) in radians, tap() for a click
+      mouselook(c,turn,tap,o){const L=win.grab(c,o);let d=null;c.onpointerdown=e=>{d={x:e.clientX,y:e.clientY,m:0,took:!L.on(),id:e.pointerId};if(e.pointerType!=='touch'&&d.took)L.take();if(!L.on())try{c.setPointerCapture(e.pointerId)}catch(_){}};
+        c.onpointermove=e=>{if(L.on()){const f=v=>clamp(v,-160,160)*.0026;turn(-f(e.movementX),-f(e.movementY));return}if(!d)return;const x=e.clientX-d.x,y=e.clientY-d.y;d.x=e.clientX;d.y=e.clientY;d.m+=Math.abs(x)+Math.abs(y);turn(-x*.006/OS.S,-y*.005/OS.S)};
+        c.onpointerup=()=>{const q=d;d=null;if(q&&(L.on()?!q.took:q.m<6))tap?.()};c.onpointercancel=()=>d=null;return L},
       // on-screen buttons for touch: {ArrowUp:'▲',...} left cluster, right cluster
       pad(left,right,parent){const mk=m=>el('div',{},...m.map(([k,t])=>k?el('button',{onpointerdown:e=>{e.preventDefault();win.keys[k]=1;win.onkey?.({key:k,code:k,preventDefault(){}})},onpointerup:()=>win.keys[k]=0,onpointerleave:()=>win.keys[k]=0},t):el('i')));(parent||this.body).append(el('div',{class:'tpad'},mk(left),mk(right)))},
     };
