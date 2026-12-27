@@ -51,6 +51,7 @@ const place=o=>{const W=320,H=220,w=OS.open({title:o.title,icon:o.icon,w:W*1.75+
     if(over){over.t+=dt;p.r(0,0,W,H,`rgba(0,0,0,${clamp(over.t/1.5,0,1)})`);if(over.t>1.2){let n=(over.t-1.2)*26;over.l.forEach((l,i)=>{if(n>0)p.t(l.slice(0,n),W/2,H/2-over.l.length*9+i*18,'#ddd',15,'Term','center');n-=l.length+6})}}if(fade>0)p.r(0,0,W,H,`rgba(0,0,0,${clamp(fade,0,1)})`)});
   w.onclose(()=>{ends.forEach(q=>q());if(s)GL.free(s)});w.k=k;build(o.build,o.start);return w};
 const flag=id=>{Save.d.flags[id]=1;Save.put()};
+window.WALKKIT={place,cv,spk,over,tile,cardboard,fr,flag};
 const clockTex=(p,h,m,face='#f4f0e0')=>{p.e(32,32,30,30,face,K,3);for(let i=0;i<12;i++)p.r(31+Math.sin(i*TAU/12)*24,31+Math.cos(i*TAU/12)*24,3,3,K);p.l(32,32,32+Math.sin(h/12*TAU)*14,32-Math.cos(h/12*TAU)*14,K,4).l(32,32,32+Math.sin(m/60*TAU)*22,32-Math.cos(m/60*TAU)*22,K,2)};
 
 // ===== 1. the swimming baths: the only tool you have is how much water there is =====

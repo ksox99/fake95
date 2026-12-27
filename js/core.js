@@ -81,8 +81,8 @@ const Snd={ctx:null,voice:null,
 class Px{
   constructor(ctx){this.g=ctx}
   c(c){this.g.fillStyle=c;return this}
-  r(x,y,w,h,c,o){x=Math.floor(x);y=Math.floor(y);w=Math.floor(w);h=Math.floor(h);if(o)this.c(o).g.fillRect(x-1,y-1,w+2,h+2);this.c(c).g.fillRect(x,y,w,h);return this}
-  e(cx,cy,rx,ry,c,o,lw=1){if(o)this.e(cx,cy,rx+lw,ry+lw,o);this.c(c);
+  r(x,y,w,h,c,o){x=Math.floor(x);y=Math.floor(y);w=Math.floor(w);h=Math.floor(h);if(c===null&&o){this.c(o);const f=this.g;f.fillRect(x,y,w,1);f.fillRect(x,y+h-1,w,1);f.fillRect(x,y,1,h);f.fillRect(x+w-1,y,1,h);return this}if(o)this.c(o).g.fillRect(x-1,y-1,w+2,h+2);this.c(c).g.fillRect(x,y,w,h);return this}
+  e(cx,cy,rx,ry,c,o,lw=1){if(c===null&&o){const g=this.g;g.strokeStyle=o;g.lineWidth=lw;g.beginPath();g.ellipse(cx,cy,rx,ry,0,0,TAU);g.stroke();return this}if(o)this.e(cx,cy,rx+lw,ry+lw,o);this.c(c);
     for(let y=Math.floor(cy-ry);y<=cy+ry;y++){const k=1-((y+.5-cy)/ry)**2;if(k<=0)continue;const h=rx*Math.sqrt(k),a=Math.round(cx-h),b=Math.round(cx+h);if(b>a)this.g.fillRect(a,y,b-a,1)}return this}
   l(x0,y0,x1,y1,c,w=1){this.c(c);x0=Math.round(x0);y0=Math.round(y0);x1=Math.round(x1);y1=Math.round(y1);
     const dx=Math.abs(x1-x0),dy=-Math.abs(y1-y0),sx=x0<x1?1:-1,sy=y0<y1?1:-1,k=w>>1;let e=dx+dy,n=0;
