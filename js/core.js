@@ -74,7 +74,7 @@ const Snd={ctx:null,voice:null,
   pop(){this.note(500,{d:.08,type:'sine',v:.2,to:1200})},
   boing(){this.note(140,{d:.4,type:'triangle',v:.25,to:480});this.note(480,{t:.12,d:.3,type:'sine',v:.1,to:160})},
   boom(){this.noise({d:1,f:900,to:60,type:'lowpass',v:.6});this.note(120,{d:.6,type:'sine',v:.4,to:30})},
-  tada(){this.seq([60,64,67],.11,{d:.18,type:'triangle',v:.16});this.chordOf([60,64,67,72,76],{t:.36,d:1.1,type:'triangle',v:.09})}
+  tada(){if(typeof Buddy!=='undefined')Buddy.pose('cheer',2.6);this.seq([60,64,67],.11,{d:.18,type:'triangle',v:.16});this.chordOf([60,64,67,72,76],{t:.36,d:1.1,type:'triangle',v:.09})}
 };
 
 // ---------- hard-edged drawing: no anti-aliasing, like the real thing ----------
