@@ -80,7 +80,7 @@ const OS={wins:[],z:10,S:1,active:null,
     if(up)y-=h;m.style.left=clamp(x+w>this.W?(depth?x-w-40:this.W-w):x,0,Math.max(0,this.W-w))+'px';m.style.top=clamp(y,0,Math.max(0,this.H+28-h-(depth?28:0)))+'px';
     this.menus[depth]=m;return m},
   closeMenus(d=0){for(const m of this.menus.splice(d)){m.remove();m.onshut?.()}},
-  msg(title,text,ic='info',btns=['OK']){if(ic==='stop'){Snd.bad();Buddy.pose('fright',3)}else if(ic==='warn')Snd.chord();else Snd.ding();
+  msg(title,text,ic='info',btns=['OK']){if(ic==='stop'){Snd.bad();Buddy.pose('fright',3);if(/illegal operation/.test(text)&&Math.random()<.5)setTimeout(()=>Buddy.mishap('tv'),3300)}else if(ic==='warn')Snd.chord();else Snd.ding();
     return new Promise(res=>{const lines=text.split('\n').reduce((n,l)=>n+Math.ceil((l.length+1)/52),0),w=this.open({title,icon:ic,w:Math.min(360,Math.max(230,text.length*4+80)),h:Math.min(420,72+Math.max(2,lines)*16),resizable:false,modal:true});
       let r=null;w.body.append(el('div',{class:'dlg'},icon(ic),el('p',{},text)),el('div',{class:'btns'},...btns.map((b,i)=>el('button',{onclick:()=>{r=i;w.close()}},b))));w.onclose(()=>res(r));$('button',w.body).focus()})},
   ask(title,text,val=''){return new Promise(res=>{const w=this.open({title,icon:'help',w:300,h:110,resizable:false,modal:true}),i=el('input',{value:val,style:'width:100%',id:'askbox'});let r=null;const ok=()=>{r=i.value.trim();w.close()};
